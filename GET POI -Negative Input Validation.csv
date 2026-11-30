@@ -1,0 +1,19 @@
+scenario,description,latitude,longitude,distance,countrycode,expectedStatus,bugToDetect
+LAT-01,Latitude above maximum should be rejected,2000,32.0598,10,UA,400|422,API accepts latitude outside -90 to 90
+LAT-02,Latitude below minimum should be rejected,-1111,32.0598,10,UA,400|422,API accepts latitude outside -90 to 90
+LAT-03,Non-numeric latitude should be rejected,werwer,32.0598,10,UA,400|422,API ignores invalid latitude and returns unrelated POIs
+LAT-04,Latitude with special characters should be rejected,*&^&*^,32.0598,10,UA,400|422,API does not validate numeric input
+LAT-05,Latitude with mixed characters should be rejected,49rrrr44,32.0598,10,UA,400|422,API accepts partially numeric input
+LON-01,Longitude above maximum should be rejected,49.4444,2000,10,UA,400|422,API accepts longitude outside -180 to 180
+LON-02,Longitude below minimum should be rejected,49.4444,-11111,10,UA,400|422,API accepts longitude outside -180 to 180
+LON-03,Non-numeric longitude should be rejected,49.4444,werwer,10,UA,400|422,API ignores invalid longitude
+GEO-01,Both geographic coordinates outside valid ranges,91,181,10,UA,400|422,API processes invalid coordinates
+GEO-02,Both coordinates contain text,aaa,bbb,10,UA,400|422,API accepts malformed coordinate values
+DIS-01,Text value should be rejected as distance,49.4444,32.0598,awerwr,UA,400|422,API ignores invalid distance and returns results
+DIS-02,Literal null string should be rejected as distance,49.4444,32.0598,null,UA,400|422,API does not validate distance type
+DIS-03,Negative distance should be rejected,49.4444,32.0598,-111,UA,400|422,API accepts negative search radius
+DIS-04,Special characters should be rejected as distance,49.4444,32.0598,*&^,UA,400|422,API does not validate distance format
+CC-01,Numeric country code should be rejected,49.4444,32.0598,10,123,400|422,API accepts invalid country code format
+CC-02,Special characters should be rejected as country code,49.4444,32.0598,10,@#$,400|422,API accepts malformed country code
+CC-03,Single-character country code should be rejected,49.4444,32.0598,10,U,400|422,API does not validate country code length
+CC-04,Three-character country code should be rejected,49.4444,32.0598,10,UKR,400|422,API does not validate country code length

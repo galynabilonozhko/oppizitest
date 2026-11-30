@@ -1,0 +1,1239 @@
+{
+	"id": "c3ce6f17-74f9-4b2d-838b-ffe3d32543bb",
+	"name": "Open Charge Map API",
+	"timestamp": "2026-11-30T09:25:43.884Z",
+	"collection_id": "60347379-4becf588-fb1a-4ff4-aaac-e52b8b246cbc",
+	"folder_id": 0,
+	"environment_id": "60347379-a8aee6a3-6d86-44ef-b53d-b15868569886",
+	"totalPass": 41,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-11-30T09:25:32.281Z",
+	"totalFail": 16,
+	"results": [
+		{
+			"id": "951a4792-aa75-4875-8212-4d5ba0f3d83f",
+			"name": "GET POI - Verify Status code, Response time, Content Type, POI Shema",
+			"url": "https://api.openchargemap.io/v3/poi/",
+			"time": 241,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response time is below 1000ms": true,
+				"Content-Type is JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 1000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				241
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response time is below 1000ms": true,
+					"Content-Type is JSON": true
+				}
+			]
+		},
+		{
+			"id": "89e9a42d-368e-4b24-af18-cdc676de84d4",
+			"name": "GET POI - Veirfy unique POI IDs to detect duplicates",
+			"url": "https://api.openchargemap.io/v3/poi/",
+			"time": 223,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"POI IDs are unique": true
+			},
+			"testPassFailCounts": {
+				"POI IDs are unique": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				223
+			],
+			"allTests": [
+				{
+					"POI IDs are unique": true
+				}
+			]
+		},
+		{
+			"id": "20b09868-e9dd-4429-be63-412b2e5e6129",
+			"name": "GET POI - Verify that each POI has a valid ID and address object",
+			"url": "https://api.openchargemap.io/v3/poi/",
+			"time": 284,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"POI ID and AddressInfo are not null": true
+			},
+			"testPassFailCounts": {
+				"POI ID and AddressInfo are not null": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				284
+			],
+			"allTests": [
+				{
+					"POI ID and AddressInfo are not null": true
+				}
+			]
+		},
+		{
+			"id": "e4f35ef4-e381-4801-93b1-dd6db38de59d",
+			"name": "GET POI - Validate required fields in GET POI request",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598",
+			"time": 219,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200 OK": true,
+				"Response time is below 1000ms": true,
+				"All required fields in GET POI request are present and valid": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200 OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 1000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"All required fields in GET POI request are present and valid": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				219
+			],
+			"allTests": [
+				{
+					"Status code is 200 OK": true,
+					"Response time is below 1000ms": true,
+					"All required fields in GET POI request are present and valid": true
+				}
+			]
+		},
+		{
+			"id": "482f22a2-2935-405e-aa30-32c88b2f9f9b",
+			"name": "GET POI - Search by coordinates",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598",
+			"time": 204,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200 OK": true,
+				"Response time is below 1000ms": true,
+				"POI coordinates are within valid geographic ranges": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200 OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 1000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"POI coordinates are within valid geographic ranges": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				204
+			],
+			"allTests": [
+				{
+					"Status code is 200 OK": true,
+					"Response time is below 1000ms": true,
+					"POI coordinates are within valid geographic ranges": true
+				}
+			]
+		},
+		{
+			"id": "b49b7fc5-31b3-4d65-8d18-7d3c5cc61f98",
+			"name": "GET POI - Filter by country code",
+			"url": "https://api.openchargemap.io/v3/poi/?countrycode=UA",
+			"time": 268,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Verify that status is 200 OK": true,
+				"Response time is below 1000ms": true,
+				"Filter by country UA": true
+			},
+			"testPassFailCounts": {
+				"Verify that status is 200 OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 1000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Filter by country UA": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				268
+			],
+			"allTests": [
+				{
+					"Verify that status is 200 OK": true,
+					"Response time is below 1000ms": true,
+					"Filter by country UA": true
+				}
+			]
+		},
+		{
+			"id": "0b90932b-17c8-4a12-aeb3-f3f2f3f88967",
+			"name": "GET POI - Filter by countryid",
+			"url": "https://api.openchargemap.io/v3/poi/?countryid=234",
+			"time": 237,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Verify that status is 200 OK": true,
+				"Response time is below 1000ms": true,
+				"Filter by country id": true
+			},
+			"testPassFailCounts": {
+				"Verify that status is 200 OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 1000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Filter by country id": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				237
+			],
+			"allTests": [
+				{
+					"Verify that status is 200 OK": true,
+					"Response time is below 1000ms": true,
+					"Filter by country id": true
+				}
+			]
+		},
+		{
+			"id": "c2046fe2-2ab4-4208-b21a-bb87cd9d122b",
+			"name": "GET POI - Verify maxresults is 100 by default",
+			"url": "https://api.openchargemap.io/v3/poi/",
+			"time": 239,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is an array": true,
+				"API returns no more than 100 results by default": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"API returns no more than 100 results by default": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				239
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is an array": true,
+					"API returns no more than 100 results by default": true
+				}
+			]
+		},
+		{
+			"id": "9bc33460-dc89-4874-a3e7-056f42865f45",
+			"name": "GET POI - Verify maxresults limit - 499",
+			"url": "https://api.openchargemap.io/v3/poi/?maxresults=499",
+			"time": 392,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is an array": true,
+				"Response respects maxresults parameter": true,
+				"Response does not exceed API maximum of 500": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response respects maxresults parameter": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response does not exceed API maximum of 500": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				392
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is an array": true,
+					"Response respects maxresults parameter": true,
+					"Response does not exceed API maximum of 500": true
+				}
+			]
+		},
+		{
+			"id": "6eaa7b32-2275-4b54-a067-f2e1f9b8cd6b",
+			"name": "GET POI - Verify maxresults limit - 500",
+			"url": "https://api.openchargemap.io/v3/poi/?maxresults=500",
+			"time": 412,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is an array": true,
+				"Response respects maxresults parameter": true,
+				"Response does not exceed API maximum of 500": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response respects maxresults parameter": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response does not exceed API maximum of 500": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				412
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is an array": true,
+					"Response respects maxresults parameter": true,
+					"Response does not exceed API maximum of 500": true
+				}
+			]
+		},
+		{
+			"id": "6018cac3-bfdd-42c5-8ae5-9a592862e302",
+			"name": "GET POI - Verify maxresults limit - 501",
+			"url": "https://api.openchargemap.io/v3/poi/?maxresults=501",
+			"time": 391,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is an array": true,
+				"API returns no more than the requested number of results": true,
+				"API can return more than 500 results": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"API returns no more than the requested number of results": {
+					"pass": 1,
+					"fail": 0
+				},
+				"API can return more than 500 results": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				391
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is an array": true,
+					"API returns no more than the requested number of results": true,
+					"API can return more than 500 results": true
+				}
+			]
+		},
+		{
+			"id": "a360c1aa-3164-4022-ae15-a3b8e34d96fb",
+			"name": "GET POI - Verify distance in km when distance unit - km",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598&distance=5&distanceUnit=km&maxresults=2",
+			"time": 206,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"distanceUnit=KM returns DistanceUnit=2": false
+			},
+			"testPassFailCounts": {
+				"distanceUnit=KM returns DistanceUnit=2": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				206
+			],
+			"allTests": [
+				{
+					"distanceUnit=KM returns DistanceUnit=2": false
+				}
+			]
+		},
+		{
+			"id": "28eaaabe-fb41-4667-8fac-754048a40a4b",
+			"name": "GET POI - Verify distance in miles when distance unit - miles",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598&distance=5&distanceunit=miles&maxresults=2",
+			"time": 193,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"distanceunit=Miles returns DistanceUnit=1": false
+			},
+			"testPassFailCounts": {
+				"distanceunit=Miles returns DistanceUnit=1": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				193
+			],
+			"allTests": [
+				{
+					"distanceunit=Miles returns DistanceUnit=1": false
+				}
+			]
+		},
+		{
+			"id": "d152ba6f-acfc-4146-9020-51d84a02d91b",
+			"name": "GET POI – Invalid API Key",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598",
+			"time": 51,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Invalid API key returns 403": true
+			},
+			"testPassFailCounts": {
+				"Invalid API key returns 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				51
+			],
+			"allTests": [
+				{
+					"Invalid API key returns 403": true
+				}
+			]
+		},
+		{
+			"id": "ff1d745a-579c-48d9-9a45-21943c559486",
+			"name": "GET POI – Empty API Key Value",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598",
+			"time": 28,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Missing API Key returns 403 status code": true
+			},
+			"testPassFailCounts": {
+				"Missing API Key returns 403 status code": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				28
+			],
+			"allTests": [
+				{
+					"Missing API Key returns 403 status code": true
+				}
+			]
+		},
+		{
+			"id": "fa1301c0-d41f-4208-b55d-44b62c366495",
+			"name": "GET POI – Lattitude above maximum should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=2000&longitude=32.0598",
+			"time": 235,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Latitude above maximum should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Latitude above maximum should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				235
+			],
+			"allTests": [
+				{
+					"Latitude above maximum should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "a1752ed7-e98a-470f-aac1-a5e8b9ace810",
+			"name": "GET POI – Latitude below minimum should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=-2000&longitude=32.0598",
+			"time": 222,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Latitude below minimim should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Latitude below minimim should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				222
+			],
+			"allTests": [
+				{
+					"Latitude below minimim should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "5aeddd9e-92e0-435f-b88e-769d7f663df5",
+			"name": "GET POI – Non-numeric latitude should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=ieuyiwtyiw&longitude=32.0598",
+			"time": 262,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Non-numeric latitude should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Non-numeric latitude should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				262
+			],
+			"allTests": [
+				{
+					"Non-numeric latitude should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "2ad825b2-f5b8-4317-a216-fa62eb83eab7",
+			"name": "GET POI – Latitude with special characters should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=*%26^*^&longitude=32.0598",
+			"time": 209,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Latitude with special characters should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Latitude with special characters should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				209
+			],
+			"allTests": [
+				{
+					"Latitude with special characters should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "de038701-61db-409d-84c4-432c2fe24719",
+			"name": "GET POI – Longitude above maximum should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=1111",
+			"time": 238,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Longitude above maximum should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Longitude above maximum should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				238
+			],
+			"allTests": [
+				{
+					"Longitude above maximum should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "accb1435-e0d5-4429-ae1b-0f7aa07cc823",
+			"name": "GET POI – Longitude below minimum should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=-2222",
+			"time": 212,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Longitude below minimum should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Longitude below minimum should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				212
+			],
+			"allTests": [
+				{
+					"Longitude below minimum should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "a4775cff-45bd-4699-ad15-83ed72857857",
+			"name": "GET POI – Non-numeric longitude should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=iehe33&distance=5&maxresults=3&distanceunit=km",
+			"time": 190,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Non-numeric longitude should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Non-numeric longitude should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				190
+			],
+			"allTests": [
+				{
+					"Non-numeric longitude should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "07ab45b1-8849-42f9-9282-425f7e512193",
+			"name": "GET POI – Text value should be rejected as distance",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598&distance=eriuyweriuyiy&maxresults=3&distanceunit=km",
+			"time": 186,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Text value should be rejected for distance": false
+			},
+			"testPassFailCounts": {
+				"Text value should be rejected for distance": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				186
+			],
+			"allTests": [
+				{
+					"Text value should be rejected for distance": false
+				}
+			]
+		},
+		{
+			"id": "e368d72c-6396-4c83-bd73-d9fdcb0aa9e6",
+			"name": "GET POI – Null string should be rejected as distance",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598&distance=null&maxresults=3&distanceunit=km",
+			"time": 189,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Text value should be rejected for distance": false
+			},
+			"testPassFailCounts": {
+				"Text value should be rejected for distance": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				189
+			],
+			"allTests": [
+				{
+					"Text value should be rejected for distance": false
+				}
+			]
+		},
+		{
+			"id": "f4ae125b-23d5-470b-8d4f-c0eaaf7fe00d",
+			"name": "GET POI – Negative distance should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598&distance=-1&maxresults=3&distanceunit=km",
+			"time": 558,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Negative distance should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Negative distance should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				558
+			],
+			"allTests": [
+				{
+					"Negative distance should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "ad4baff8-5482-467b-a4cc-9bc26e8e9a1a",
+			"name": "GET POI – Special characters should be rejected as distance",
+			"url": "https://api.openchargemap.io/v3/poi/?latitude=49.4444&longitude=32.0598&maxresults=3&distanceunit=km&distance=***$%23",
+			"time": 209,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Special characters should be rejected as distance": false
+			},
+			"testPassFailCounts": {
+				"Special characters should be rejected as distance": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				209
+			],
+			"allTests": [
+				{
+					"Special characters should be rejected as distance": false
+				}
+			]
+		},
+		{
+			"id": "09ac974f-ed67-4689-9cfa-05cd7c42fa43",
+			"name": "GET POI – Numeric country code should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?countrycode=111",
+			"time": 249,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Numeric country code should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Numeric country code should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				249
+			],
+			"allTests": [
+				{
+					"Numeric country code should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "76a5c184-4f9f-4f57-aeda-5b07ceb8d021",
+			"name": "GET POI – Single-character country code should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?countrycode=A&maxresults=3",
+			"time": 195,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Single-character country code should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Single-character country code should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				195
+			],
+			"allTests": [
+				{
+					"Single-character country code should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "3970a24e-985f-44af-bc02-9df03b75e9ba",
+			"name": "GET POI – Three-character country code should be rejected",
+			"url": "https://api.openchargemap.io/v3/poi/?countrycode=UKR&maxresults=3",
+			"time": 195,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Three-character country code should be rejected": false
+			},
+			"testPassFailCounts": {
+				"Three-character country code should be rejected": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				195
+			],
+			"allTests": [
+				{
+					"Three-character country code should be rejected": false
+				}
+			]
+		},
+		{
+			"id": "c80d62f8-ebed-4298-a5bc-456c3d9f3841",
+			"name": "GET REFERANCEDATA - Verify Status Code",
+			"url": "https://api.openchargemap.io/v3/referencedata",
+			"time": 235,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				235
+			],
+			"allTests": [
+				{
+					"Status code is 200": true
+				}
+			]
+		},
+		{
+			"id": "e82680a9-689d-4ff8-aaa1-b6dc1a7cf371",
+			"name": "GET REFERANCEDATA - Verify Response time",
+			"url": "https://api.openchargemap.io/v3/referencedata",
+			"time": 216,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Response time is below 1000ms": true
+			},
+			"testPassFailCounts": {
+				"Response time is below 1000ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				216
+			],
+			"allTests": [
+				{
+					"Response time is below 1000ms": true
+				}
+			]
+		},
+		{
+			"id": "ea3342ab-7e46-4a27-93a6-b2f6edd21e79",
+			"name": "GET REFERANCEDATA - Verify Response is Json Object",
+			"url": "https://api.openchargemap.io/v3/referencedata",
+			"time": 215,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Content-Type is JSON": true,
+				"Response is a JSON object": true
+			},
+			"testPassFailCounts": {
+				"Content-Type is JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is a JSON object": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				215
+			],
+			"allTests": [
+				{
+					"Content-Type is JSON": true,
+					"Response is a JSON object": true
+				}
+			]
+		},
+		{
+			"id": "c9516718-ea08-4bc2-994f-67fb49f63174",
+			"name": "GET REFERANCEDATA - Verify Response Shema",
+			"url": "https://api.openchargemap.io/v3/referencedata",
+			"time": 213,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Reference data collections are present and valid": true
+			},
+			"testPassFailCounts": {
+				"Reference data collections are present and valid": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				213
+			],
+			"allTests": [
+				{
+					"Reference data collections are present and valid": true
+				}
+			]
+		},
+		{
+			"id": "e2cee65f-5381-48a1-951a-5d757eb54835",
+			"name": "GET REFERANCEDATA - Verify that ChargerTypes contain valid IDs and titles",
+			"url": "https://api.openchargemap.io/v3/referencedata",
+			"time": 217,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"ChargerTypes contain valid IDs and titles": true
+			},
+			"testPassFailCounts": {
+				"ChargerTypes contain valid IDs and titles": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				217
+			],
+			"allTests": [
+				{
+					"ChargerTypes contain valid IDs and titles": true
+				}
+			]
+		},
+		{
+			"id": "28cca017-652d-432f-a00f-6362b362351d",
+			"name": "GET REFERANCEDATA - Validate uniqueness of IDs",
+			"url": "https://api.openchargemap.io/v3/referencedata",
+			"time": 216,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"ChargerType IDs are unique": true
+			},
+			"testPassFailCounts": {
+				"ChargerType IDs are unique": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				216
+			],
+			"allTests": [
+				{
+					"ChargerType IDs are unique": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 8249,
+	"collection": {
+		"requests": [
+			{
+				"id": "951a4792-aa75-4875-8212-4d5ba0f3d83f",
+				"method": "GET"
+			},
+			{
+				"id": "89e9a42d-368e-4b24-af18-cdc676de84d4",
+				"method": "GET"
+			},
+			{
+				"id": "20b09868-e9dd-4429-be63-412b2e5e6129",
+				"method": "GET"
+			},
+			{
+				"id": "e4f35ef4-e381-4801-93b1-dd6db38de59d",
+				"method": "GET"
+			},
+			{
+				"id": "482f22a2-2935-405e-aa30-32c88b2f9f9b",
+				"method": "GET"
+			},
+			{
+				"id": "b49b7fc5-31b3-4d65-8d18-7d3c5cc61f98",
+				"method": "GET"
+			},
+			{
+				"id": "0b90932b-17c8-4a12-aeb3-f3f2f3f88967",
+				"method": "GET"
+			},
+			{
+				"id": "c2046fe2-2ab4-4208-b21a-bb87cd9d122b",
+				"method": "GET"
+			},
+			{
+				"id": "9bc33460-dc89-4874-a3e7-056f42865f45",
+				"method": "GET"
+			},
+			{
+				"id": "6eaa7b32-2275-4b54-a067-f2e1f9b8cd6b",
+				"method": "GET"
+			},
+			{
+				"id": "6018cac3-bfdd-42c5-8ae5-9a592862e302",
+				"method": "GET"
+			},
+			{
+				"id": "a360c1aa-3164-4022-ae15-a3b8e34d96fb",
+				"method": "GET"
+			},
+			{
+				"id": "28eaaabe-fb41-4667-8fac-754048a40a4b",
+				"method": "GET"
+			},
+			{
+				"id": "d152ba6f-acfc-4146-9020-51d84a02d91b",
+				"method": "GET"
+			},
+			{
+				"id": "ff1d745a-579c-48d9-9a45-21943c559486",
+				"method": "GET"
+			},
+			{
+				"id": "fa1301c0-d41f-4208-b55d-44b62c366495",
+				"method": "GET"
+			},
+			{
+				"id": "a1752ed7-e98a-470f-aac1-a5e8b9ace810",
+				"method": "GET"
+			},
+			{
+				"id": "5aeddd9e-92e0-435f-b88e-769d7f663df5",
+				"method": "GET"
+			},
+			{
+				"id": "2ad825b2-f5b8-4317-a216-fa62eb83eab7",
+				"method": "GET"
+			},
+			{
+				"id": "de038701-61db-409d-84c4-432c2fe24719",
+				"method": "GET"
+			},
+			{
+				"id": "accb1435-e0d5-4429-ae1b-0f7aa07cc823",
+				"method": "GET"
+			},
+			{
+				"id": "a4775cff-45bd-4699-ad15-83ed72857857",
+				"method": "GET"
+			},
+			{
+				"id": "07ab45b1-8849-42f9-9282-425f7e512193",
+				"method": "GET"
+			},
+			{
+				"id": "e368d72c-6396-4c83-bd73-d9fdcb0aa9e6",
+				"method": "GET"
+			},
+			{
+				"id": "f4ae125b-23d5-470b-8d4f-c0eaaf7fe00d",
+				"method": "GET"
+			},
+			{
+				"id": "ad4baff8-5482-467b-a4cc-9bc26e8e9a1a",
+				"method": "GET"
+			},
+			{
+				"id": "09ac974f-ed67-4689-9cfa-05cd7c42fa43",
+				"method": "GET"
+			},
+			{
+				"id": "76a5c184-4f9f-4f57-aeda-5b07ceb8d021",
+				"method": "GET"
+			},
+			{
+				"id": "3970a24e-985f-44af-bc02-9df03b75e9ba",
+				"method": "GET"
+			},
+			{
+				"id": "c80d62f8-ebed-4298-a5bc-456c3d9f3841",
+				"method": "GET"
+			},
+			{
+				"id": "e82680a9-689d-4ff8-aaa1-b6dc1a7cf371",
+				"method": "GET"
+			},
+			{
+				"id": "ea3342ab-7e46-4a27-93a6-b2f6edd21e79",
+				"method": "GET"
+			},
+			{
+				"id": "c9516718-ea08-4bc2-994f-67fb49f63174",
+				"method": "GET"
+			},
+			{
+				"id": "e2cee65f-5381-48a1-951a-5d757eb54835",
+				"method": "GET"
+			},
+			{
+				"id": "28cca017-652d-432f-a00f-6362b362351d",
+				"method": "GET"
+			}
+		]
+	}
+}
