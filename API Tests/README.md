@@ -53,8 +53,3 @@ Tests cover:
 - A valid API key is available.
 - The API is accessible during testing.
 - Response time below 1000ms is considered acceptable for this assignment.
-
-## Project Structure
-
-- `collections/` - Postman collection
-- `environments/` - Environment template
