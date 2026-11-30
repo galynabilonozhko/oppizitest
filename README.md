@@ -1,13 +1,14 @@
-Diagrams folder contains drawio file with 2 diagrams:
+Diagrams folder
+Contains draw.io file with 2 diagrams:
 User Journey 1 - Campaign Creation
 User Journey 2 – Agent Flyer Scan
 
-API Tests folder contains:
-Open Charge Map API.postman_collection - postman colelction file
-Open Charge Map API.postman_test_run - postman test run file
-Open Charge Map.postman_environment - environment file
-GET POI -Negative Input Validation - csv file for API Test: GET POI – Negative Input Validation (required data-driven csv file)
-Oppizi API Task Instruction - documentation for API Test, how to run them, test cases, bugs that I found
+API Tests folder
+Open Charge Map API.postman_collection - Postman collection file.
+Open Charge Map API.postman_test_run - Postman test run file.
+Open Charge Map.postman_environment - Environment file.
+GET POI - Negative Input Validation.csv - CSV file for API Test: GET POI – Negative Input Validation (required data-driven CSV file).
+Oppizi API Task Instruction - Documentation for API tests, how to run them, test cases, and bugs that I found.
 
-Manual Testing Assignment folder contains:
-Oppizi test cases - file with test cases for task 3
+Manual Testing Assignment folder
+Oppizi test cases - File with test cases for Task 3.
